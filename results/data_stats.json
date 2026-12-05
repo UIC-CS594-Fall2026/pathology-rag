@@ -1,0 +1,490 @@
+{
+  "splits": {
+    "train": {
+      "images": 2599,
+      "qa_pairs": 19654,
+      "qa_per_image_mean": 7.56,
+      "qa_per_image_max": 32,
+      "yesno_share": 0.496,
+      "open_answer_words_mean": 2.52,
+      "top_open_answers": [
+        [
+          "oral",
+          370
+        ],
+        [
+          "cardiovascular",
+          308
+        ],
+        [
+          "hematologic",
+          266
+        ],
+        [
+          "gastrointestinal",
+          264
+        ],
+        [
+          "endocrine",
+          250
+        ],
+        [
+          "lung",
+          208
+        ],
+        [
+          "hepatobiliary",
+          193
+        ],
+        [
+          "nervous",
+          178
+        ],
+        [
+          "female reproductive",
+          176
+        ],
+        [
+          "vasculature",
+          161
+        ],
+        [
+          "urinary",
+          159
+        ],
+        [
+          "liver",
+          154
+        ],
+        [
+          "spleen",
+          149
+        ],
+        [
+          "heart",
+          144
+        ],
+        [
+          "gastrointestinal system",
+          132
+        ]
+      ],
+      "images_with_organ_tag": 2210,
+      "organ_tag_coverage": 0.85,
+      "organ_counts": [
+        [
+          "cardiovascular",
+          374
+        ],
+        [
+          "gastrointestinal",
+          319
+        ],
+        [
+          "female_reproductive",
+          272
+        ],
+        [
+          "hematologic",
+          263
+        ],
+        [
+          "hepatobiliary",
+          247
+        ],
+        [
+          "respiratory",
+          247
+        ],
+        [
+          "urinary",
+          221
+        ],
+        [
+          "nervous",
+          220
+        ],
+        [
+          "musculoskeletal",
+          218
+        ],
+        [
+          "oral",
+          217
+        ],
+        [
+          "endocrine",
+          214
+        ],
+        [
+          "skin",
+          153
+        ],
+        [
+          "male_reproductive",
+          118
+        ]
+      ],
+      "non_rgb_modes": [
+        [
+          "CMYK",
+          268
+        ],
+        [
+          "L",
+          14
+        ]
+      ]
+    },
+    "validation": {
+      "images": 832,
+      "qa_pairs": 6259,
+      "qa_per_image_mean": 7.52,
+      "qa_per_image_max": 32,
+      "yesno_share": 0.499,
+      "open_answer_words_mean": 2.55,
+      "top_open_answers": [
+        [
+          "oral",
+          117
+        ],
+        [
+          "hepatobiliary",
+          100
+        ],
+        [
+          "cardiovascular",
+          98
+        ],
+        [
+          "liver",
+          85
+        ],
+        [
+          "hematologic",
+          74
+        ],
+        [
+          "lung",
+          74
+        ],
+        [
+          "gastrointestinal",
+          68
+        ],
+        [
+          "endocrine",
+          66
+        ],
+        [
+          "spleen",
+          57
+        ],
+        [
+          "vasculature",
+          55
+        ],
+        [
+          "female reproductive",
+          50
+        ],
+        [
+          "urinary",
+          50
+        ],
+        [
+          "nervous",
+          47
+        ],
+        [
+          "respiratory",
+          43
+        ],
+        [
+          "heart",
+          42
+        ]
+      ],
+      "images_with_organ_tag": 707,
+      "organ_tag_coverage": 0.85,
+      "organ_counts": [
+        [
+          "cardiovascular",
+          119
+        ],
+        [
+          "gastrointestinal",
+          99
+        ],
+        [
+          "female_reproductive",
+          91
+        ],
+        [
+          "hematologic",
+          90
+        ],
+        [
+          "hepatobiliary",
+          89
+        ],
+        [
+          "respiratory",
+          83
+        ],
+        [
+          "musculoskeletal",
+          79
+        ],
+        [
+          "urinary",
+          65
+        ],
+        [
+          "oral",
+          65
+        ],
+        [
+          "nervous",
+          62
+        ],
+        [
+          "endocrine",
+          60
+        ],
+        [
+          "skin",
+          51
+        ],
+        [
+          "male_reproductive",
+          37
+        ]
+      ],
+      "non_rgb_modes": [
+        [
+          "CMYK",
+          94
+        ],
+        [
+          "L",
+          2
+        ]
+      ]
+    },
+    "test": {
+      "images": 858,
+      "qa_pairs": 6719,
+      "qa_per_image_mean": 7.83,
+      "qa_per_image_max": 28,
+      "yesno_share": 0.5,
+      "open_answer_words_mean": 2.47,
+      "top_open_answers": [
+        [
+          "cardiovascular",
+          128
+        ],
+        [
+          "endocrine",
+          96
+        ],
+        [
+          "oral",
+          89
+        ],
+        [
+          "hepatobiliary",
+          87
+        ],
+        [
+          "gastrointestinal",
+          84
+        ],
+        [
+          "hematologic",
+          72
+        ],
+        [
+          "vasculature",
+          70
+        ],
+        [
+          "liver",
+          62
+        ],
+        [
+          "female reproductive",
+          62
+        ],
+        [
+          "lung",
+          59
+        ],
+        [
+          "heart",
+          54
+        ],
+        [
+          "endocrine system",
+          47
+        ],
+        [
+          "urinary",
+          44
+        ],
+        [
+          "spleen",
+          43
+        ],
+        [
+          "gastrointestinal system",
+          42
+        ]
+      ],
+      "images_with_organ_tag": 727,
+      "organ_tag_coverage": 0.847,
+      "organ_counts": [
+        [
+          "cardiovascular",
+          127
+        ],
+        [
+          "gastrointestinal",
+          107
+        ],
+        [
+          "female_reproductive",
+          104
+        ],
+        [
+          "hepatobiliary",
+          99
+        ],
+        [
+          "hematologic",
+          93
+        ],
+        [
+          "respiratory",
+          80
+        ],
+        [
+          "musculoskeletal",
+          78
+        ],
+        [
+          "endocrine",
+          76
+        ],
+        [
+          "urinary",
+          66
+        ],
+        [
+          "oral",
+          58
+        ],
+        [
+          "nervous",
+          52
+        ],
+        [
+          "skin",
+          46
+        ],
+        [
+          "male_reproductive",
+          24
+        ]
+      ],
+      "non_rgb_modes": [
+        [
+          "CMYK",
+          90
+        ],
+        [
+          "L",
+          2
+        ]
+      ]
+    }
+  },
+  "cross_split_exact_duplicates": {
+    "train-validation": 1,
+    "train-test": 0,
+    "validation-test": 0
+  },
+  "cross_split_thumbnail_matches": {
+    "train-validation": 8,
+    "train-test": 8,
+    "validation-test": 2
+  },
+  "run": {
+    "timestamp": "2026-12-05 00:33:29",
+    "seed": 42,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "numpy": "2.4.6",
+      "faiss": "1.16.1",
+      "torch": "2.15.0",
+      "transformers": "5.26.0",
+      "datasets": "5.2.0"
+    },
+    "config": {
+      "seed": 42,
+      "paths": {
+        "data": "/Users/shaunak/Projects/pathology-rag/data",
+        "images": "/Users/shaunak/Projects/pathology-rag/data/images",
+        "records": "/Users/shaunak/Projects/pathology-rag/data/records.jsonl",
+        "embeddings": "/Users/shaunak/Projects/pathology-rag/data/embeddings",
+        "indexes": "/Users/shaunak/Projects/pathology-rag/indexes",
+        "cache": "/Users/shaunak/Projects/pathology-rag/.cache",
+        "results": "/Users/shaunak/Projects/pathology-rag/results"
+      },
+      "dataset": {
+        "name": "flaviagiammarino/path-vqa",
+        "splits": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "embedding": {
+        "model": "vinid/plip",
+        "dim": 512,
+        "batch_size": 64,
+        "device": "auto"
+      },
+      "index": {
+        "type": "hnsw",
+        "hnsw_m": 32,
+        "hnsw_ef_construction": 200,
+        "hnsw_ef_search": 64,
+        "ivf_nlist": 0,
+        "ivf_nprobe": 8,
+        "pq_m": 16,
+        "pq_bits": 8,
+        "prefilter_max_rows": 2000
+      },
+      "retrieval": {
+        "k_images": 5,
+        "n_qa": 12,
+        "question_weight": 0.5
+      },
+      "generation": {
+        "backend": "ollama",
+        "model": "llama3.2:latest",
+        "demo_model": "qwen2.5:7b",
+        "ollama_url": "http://localhost:11434",
+        "temperature": 0,
+        "num_ctx": 4096,
+        "timeout": 300
+      },
+      "abstain": {
+        "threshold": null
+      }
+    }
+  }
+}

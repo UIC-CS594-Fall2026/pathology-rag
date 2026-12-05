@@ -13,6 +13,8 @@ import yaml
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 ROOT = Path(__file__).resolve().parents[2]
+# keep Hugging Face downloads inside the project
+os.environ.setdefault("HF_HOME", str(ROOT / ".cache" / "hf"))
 
 
 def load_config(path=None, overrides=None):
