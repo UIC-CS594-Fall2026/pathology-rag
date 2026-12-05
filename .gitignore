@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# project
+data/
+indexes/
+.cache/
+logs/
+.venv/
+*.safetensors
+*.bin
+.DS_Store
+
+# local only
+CLAUDE.md
+prompts/
+notes/
