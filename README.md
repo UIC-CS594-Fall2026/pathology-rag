@@ -4,13 +4,17 @@ CS 594: Vector Databases, University of Illinois Chicago, Fall 2026. Instructor:
 
 Research and teaching use only. Nothing here is a diagnosis.
 
-We embed PathVQA images with PLIP, keep them in our own FAISS + SQLite vector store, and for a new image retrieve the most similar described training images. Their QA pairs become evidence for a local LLM that writes a cited description and answers questions. Three findings:
+I embed PathVQA images with PLIP, keep them in my own FAISS + SQLite vector store, and for a new image retrieve the most similar described training images. Their QA pairs become evidence for a local LLM that writes a cited description and answers questions. Three findings:
 
 1. **Retrieval works, and a small LLM wastes some of it.** The nearest train image shares an organ tag with the query 57.7% of the time (random: 14.1%). RAG with llama3.2 3B beats closed book on yes/no questions (0.598 vs 0.488), but a plain similarity weighted vote over the neighbors' answers beats it on open questions (token F1 0.270 vs 0.115).
 2. **Refusing helps descriptions more than answers.** Abstaining when the neighbors disagree (threshold set on validation) keeps 78.0% of test images and raises description fact recall from 0.253 to 0.325. For single questions the gain is small (0.356 to 0.362).
 3. **Text queries are out of distribution for the image index.** On a 200,000 vector image set, HNSW at efSearch 64 finds 0.987 of the true top 10 for image queries but 0.673 for text queries. Text needs about 8 times the efSearch (256 vs 32) or nprobe (64 vs 8) to reach 0.9 recall.
 
-Video demo: 
+Video demo:
+
+## Team
+
+Shaunak Khedekar (solo project, no teammates).
 
 ## Problem and objectives
 
@@ -18,9 +22,9 @@ Pathology images often have no written description. Can descriptions of visually
 
 ## Dataset and assumptions
 
-PathVQA (`flaviagiammarino/path-vqa`, MIT) has 2,599 train, 832 validation and 858 test images with 19,654 / 6,259 / 6,719 QA pairs, half of them yes/no. There is no image id and some images are CMYK, so we hash the raw bytes for ids and convert to RGB.
+PathVQA (`flaviagiammarino/path-vqa`, MIT) has 2,599 train, 832 validation and 858 test images with 19,654 / 6,259 / 6,719 QA pairs, half of them yes/no. There is no image id and some images are CMYK, so I hash the raw bytes for ids and convert to RGB.
 
-We assume an image's QA pairs are a fair stand in for a description. PathVQA has no organ labels, so we tag organ systems by keyword matching on each image's own QA text, which covers 84.7% of test images. These are weak labels. No test image matches a train image byte for byte, but 10 are re-crops of train photos (PLIP cosine at least 0.97 and nearly equal pixels). We leave them out of all test numbers.
+I assume an image's QA pairs are a fair stand in for a description. PathVQA has no organ labels, so I tag organ systems by keyword matching on each image's own QA text, which covers 84.7% of test images. These are weak labels. No test image matches a train image byte for byte, but 10 are re-crops of train photos (PLIP cosine at least 0.97 and nearly equal pixels). I leave them out of all test numbers.
 
 ## Architecture
 
@@ -39,14 +43,14 @@ Embedding. PLIP (`vinid/plip`, CLIP fine tuned on pathology images and captions)
 
 Vector storage and retrieval. `src/pathology_rag/store.py` holds two collections: `images` (one vector per train image) and `qa` (one per train QA pair). Each is a FAISS index (flat, HNSW, IVF flat or IVF PQ) plus a SQLite table of image id, split, organ tags and text. An organ filter runs exact search over the matching rows when few rows match, and otherwise searches the ANN index with growing over fetch and filters afterwards.
 
-RAG. A description prompt lists the top k neighbors as [1] to [k] with their similarity and QA pairs, says the model cannot see the image, and asks for citations. For a question we score every QA pair of the top k images by image similarity plus 0.5 times question similarity and keep the best 12. The extractive generator replaces the LLM with a similarity weighted vote.
+RAG. A description prompt lists the top k neighbors as [1] to [k] with their similarity and QA pairs, says the model cannot see the image, and asks for citations. For a question I score every QA pair of the top k images by image similarity plus 0.5 times question similarity and keep the best 12. The extractive generator replaces the LLM with a similarity weighted vote.
 
 ## Design decisions
 
-- FAISS + SQLite instead of Chroma, Qdrant or Milvus: no server for a grader to run, and we control the index types we benchmark. We gave up a query language and built in persistence.
+- FAISS + SQLite instead of Chroma, Qdrant or Milvus: no server for a grader to run, and I control the index types I benchmark. I gave up a query language and built in persistence.
 - k = 10, the question weight and the 12 pair budget were tuned on validation. Evaluation uses exact search so RAG numbers do not depend on ANN error. The app uses HNSW.
 - llama3.2 3B for evaluation because it is fast, and qwen2.5 7B for the demo because it answers better. Temperature 0, and every call is cached on disk so long runs resume.
-- torch and faiss-cpu each ship their own OpenMP library and crash together on macOS, so we run with one OpenMP thread. Index builds are single threaded as a result.
+- torch and faiss-cpu each ship their own OpenMP library and crash together on macOS, so I run with one OpenMP thread. Index builds are single threaded as a result.
 
 ## Installation and running
 
@@ -66,7 +70,7 @@ Tested on an Apple Silicon MacBook (M5 Pro, 24 GB) with Python 3.11 and Ollama.
 
 On a fresh clone the data step took 217 s and the folder grew to about 10,044 MB, mostly the Hugging Face cache (5,734 MB of it is PathVQA, which stores image bytes once per QA pair; `.cache/hf/datasets` can be deleted after `prepare`). Without Ollama, add `--backend extractive`.
 
-Troubleshooting: exit code 139 (segmentation fault) means torch and FAISS both started OpenMP threads. Our package sets `OMP_NUM_THREADS=1` on import, so import it before torch in your own scripts. If the app only offers "extractive", start Ollama with `ollama serve`.
+Troubleshooting: exit code 139 (segmentation fault) means torch and FAISS both started OpenMP threads. My package sets `OMP_NUM_THREADS=1` on import, so import it before torch in your own scripts. If the app only offers "extractive", start Ollama with `ollama serve`.
 
 ## Evaluation
 
@@ -104,7 +108,7 @@ What did not work: llama3.2 paraphrases instead of copying the reference wording
 
 ## Known limitations
 
-PathVQA images are textbook figures, not whole slide images, and QA pairs only approximate descriptions. Fact recall counts exact phrases, so paraphrases score zero. Organ tags are heuristic. The LLM never sees the image, so it repeats the neighbors' mistakes. We ran a 3B model on one laptop, and the 20 description manual review (`results/manual_review.csv`) is not done yet. PLIP's terms rule out clinical use.
+PathVQA images are textbook figures, not whole slide images, and QA pairs only approximate descriptions. Fact recall counts exact phrases, so paraphrases score zero. Organ tags are heuristic. The LLM never sees the image, so it repeats the neighbors' mistakes. I ran a 3B model on one laptop, and the 20 description manual review (`results/manual_review.csv`) is not done yet. PLIP's terms rule out clinical use.
 
 ## AI usage
 

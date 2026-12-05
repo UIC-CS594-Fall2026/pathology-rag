@@ -47,7 +47,7 @@ def set_search_params(index, ef_search=None, nprobe=None):
 class VectorStore:
     """One collection: a FAISS index plus a SQLite table with the metadata of each row.
 
-    Row i of the SQLite table is vector i in FAISS. We also keep the raw vectors so
+    Row i of the SQLite table is vector i in FAISS. It also keeps the raw vectors so
     filtered queries that keep few rows can run exact search on just those rows.
     """
 

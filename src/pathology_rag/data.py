@@ -11,7 +11,7 @@ from PIL import Image
 
 from .config import run_info, save_json
 
-# Organ systems we tag images with, from words in their own QA text.
+# Organ systems to tag images with, from words in their own QA text.
 # Word boundaries matter: \bmale\b does not match inside "female".
 ORGAN_KEYWORDS = {
     "hepatobiliary": ["hepatobiliary", "liver", "livers", "hepatic", "hepatocytes?", "gallbladder",

@@ -13,11 +13,11 @@ This page has the method details and full tables behind the README. Every number
 
 ## Tuning on validation
 
-We tried k in {3, 5, 10} and question weight in {0, 0.25, 0.5, 1, 2}, with 12 QA pairs of evidence, scoring by answer recall on validation open questions. The best was k = 10 and weight = 0.5 (validation recall 0.513). Any weight above zero gave nearly the same result, so the important choice is to use the question at all. Full grid: `results/tuning.json`.
+I tried k in {3, 5, 10} and question weight in {0, 0.25, 0.5, 1, 2}, with 12 QA pairs of evidence, scoring by answer recall on validation open questions. The best was k = 10 and weight = 0.5 (validation recall 0.513). Any weight above zero gave nearly the same result, so the important choice is to use the question at all. Full grid: `results/tuning.json`.
 
 ## A. Retrieval quality
 
-Organ precision@k is the share of the top k neighbors that share at least one organ tag with the query (test images with a tag only). Answer recall asks, for each open test question, whether its normalized answer appears among the evidence. We report it two ways: over all QA pairs of the top k images, and with a fixed budget of n QA pairs chosen by each method. The question only baseline searches the `qa` collection with the question and never looks at the image.
+Organ precision@k is the share of the top k neighbors that share at least one organ tag with the query (test images with a tag only). Answer recall asks, for each open test question, whether its normalized answer appears among the evidence. I report it two ways: over all QA pairs of the top k images, and with a fixed budget of n QA pairs chosen by each method. The question only baseline searches the `qa` collection with the question and never looks at the image.
 
 | Organ precision | image retrieval | random |
 |---|---|---|
@@ -58,7 +58,7 @@ A stratified sample of 2,000 test QA pairs (half yes/no, half open), seed 42. Co
 
 Share of yes/no predictions that are "yes" (the true share is 54.0%): closed book 16.6%, RAG 22.2%, RAG with qwen2.5 30.7%.
 
-Retrieval helps. RAG with random references is no better than closed book, so the gain comes from the neighbors and not from the prompt format. With qwen2.5 7B, retrieval raises yes/no accuracy from 0.539 (closed book) to 0.729. Two things hold llama3.2 back. It rephrases ("Hepatobiliary system structures present" where the answer is "liver"), which is why its contains score is higher than its exact match. It also says "no" much more often than the data does. The extractive vote copies reference wording exactly and wins on open questions. We did not tune the prompt on test data to fix this.
+Retrieval helps. RAG with random references is no better than closed book, so the gain comes from the neighbors and not from the prompt format. With qwen2.5 7B, retrieval raises yes/no accuracy from 0.539 (closed book) to 0.729. Two things hold llama3.2 back. It rephrases ("Hepatobiliary system structures present" where the answer is "liver"), which is why its contains score is higher than its exact match. It also says "no" much more often than the data does. The extractive vote copies reference wording exactly and wins on open questions. I did not tune the prompt on test data to fix this.
 
 ## C. Descriptions
 
@@ -70,7 +70,7 @@ Retrieval helps. RAG with random references is no better than closed book, so th
 | closed_book | 0.015 [0.0, 0.035] | 0.126 [0.0575, 0.1954] |
 | extractive | 0.348 [0.2774, 0.4146] | 0.678 [0.5747, 0.7701] |
 
-Manual review: 20 RAG descriptions are in `results/manual_review.csv` with columns for the team's rating. The team has not filled it in yet, so we report no manual numbers.
+Manual review: 20 RAG descriptions are in `results/manual_review.csv` with columns for my rating. I have not filled it in yet, so there are no manual numbers here.
 
 ## D. Vector index benchmark
 
@@ -191,7 +191,7 @@ Recall@10 against exact search (tie aware), single thread, one query at a time.
 
 ![D](../results/figures/D_recall_latency.png)
 
-At our real sizes, exact search is already under a millisecond, so the index choice only matters for the synthetic set. There HNSW gives the best recall per millisecond, IVF flat builds in 6 s instead of 46 s, and IVF PQ with 16 sub-quantizers trades almost all of its recall for a 9 MB index instead of 410 MB (we did not add a reranking step). The real `qa` collection is a warning about duplicates: it has only 9,142 distinct QA texts among 19,654 rows, and HNSW plateaus well below IVF there. Plain id based recall made this look even worse, so recall here is tie aware: a returned vector counts if its similarity is at least the exact 10th neighbor's.
+At the real collection sizes, exact search is already under a millisecond, so the index choice only matters for the synthetic set. There HNSW gives the best recall per millisecond, IVF flat builds in 6 s instead of 46 s, and IVF PQ with 16 sub-quantizers trades almost all of its recall for a 9 MB index instead of 410 MB (I did not add a reranking step). The real `qa` collection is a warning about duplicates: it has only 9,142 distinct QA texts among 19,654 rows, and HNSW plateaus well below IVF there. Plain id based recall made this look even worse, so recall here is tie aware: a returned vector counts if its similarity is at least the exact 10th neighbor's.
 
 ## E. End to end latency
 
@@ -204,7 +204,7 @@ The LLM dominates. Embedding one image and searching the HNSW index take millise
 
 ## F. Abstention
 
-Four confidence signals come from the neighbors alone: top 1 similarity, the gap between the top 1 and top k similarity, organ agreement (weighted share of neighbors behind the most common organ tag) and answer agreement (weighted share behind the most common open answer). We ran RAG on 2000 validation QA pairs, picked the signal with the lowest area under the risk coverage curve, and set the threshold so 80% of validation questions are answered. Then we applied that rule unchanged to the test results of B and C.
+Four confidence signals come from the neighbors alone: top 1 similarity, the gap between the top 1 and top k similarity, organ agreement (weighted share of neighbors behind the most common organ tag) and answer agreement (weighted share behind the most common open answer). I ran RAG on 2000 validation QA pairs, picked the signal with the lowest area under the risk coverage curve, and set the threshold so 80% of validation questions are answered. Then I applied that rule unchanged to the test results of B and C.
 
 Signal chosen on validation: answer_agreement, threshold 0.2013 (target coverage 0.8).
 
@@ -225,7 +225,7 @@ Every signal beats a random abstention order, but not by much for single questio
 
 ## G. Knowledge base size
 
-We rebuilt both collections from 10%, 25%, 50% and 100% of the train images (seeds 42, 43 and 44 for the subsets) and reran the retrieval metrics on all test images, plus RAG on a 1000 pair subset of B.
+I rebuilt both collections from 10%, 25%, 50% and 100% of the train images (seeds 42, 43 and 44 for the subsets) and reran the retrieval metrics on all test images, plus RAG on a 1000 pair subset of B.
 
 | train images | organ_p@5 | image_answer_recall@5 | question_aware_recall | rag_yesno_accuracy | rag_open_token_f1 |
 |---|---|---|---|---|---|
@@ -242,7 +242,7 @@ Retrieval metrics grow roughly linearly in the log of the knowledge base size an
 
 ## H. Text queries against the image index
 
-Text to image search sends PLIP text embeddings into an index built from image embeddings, so the queries come from a different distribution than the data (the setting studied by OOD-DiskANN and RoarGraph). We compare 800 validation image queries with 800 validation QA text queries, on the real image index and on a 200,000 vector synthetic image set built the same way as in D.
+Text to image search sends PLIP text embeddings into an index built from image embeddings, so the queries come from a different distribution than the data (the setting studied by OOD-DiskANN and RoarGraph). I compare 800 validation image queries with 800 validation QA text queries, on the real image index and on a 200,000 vector synthetic image set built the same way as in D.
 
 | queries | mean top 1 similarity to a train image | mean cosine to image centroid |
 |---|---|---|
@@ -333,7 +333,7 @@ Full sweep:
 
 ![H](../results/figures/H_crossmodal.png)
 
-Text embeddings sit far from the image embeddings (mean cosine 0.25 to the image centroid, against 0.84 for image queries). Both index types lose recall on them at the same settings, and the gap grows with the collection: on the synthetic set, HNSW at efSearch 64 drops from 0.987 to 0.673. Reaching 0.9 recall takes about 8 times the efSearch or nprobe, and 0.99 is not reached at all within our sweep. In the app this means text search should use a larger efSearch than image search, or exact search, since the real image index is small.
+Text embeddings sit far from the image embeddings (mean cosine 0.25 to the image centroid, against 0.84 for image queries). Both index types lose recall on them at the same settings, and the gap grows with the collection: on the synthetic set, HNSW at efSearch 64 drops from 0.987 to 0.673. Reaching 0.9 recall takes about 8 times the efSearch or nprobe, and 0.99 is not reached at all within my sweep. In the app this means text search should use a larger efSearch than image search, or exact search, since the real image index is small.
 
 ## Failure cases
 

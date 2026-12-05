@@ -11,7 +11,7 @@ import yaml
 
 # torch and faiss-cpu each ship their own libomp on macOS. With both loaded and more than
 # one OpenMP thread, whichever runs second segfaults. One thread avoids it; PLIP runs on
-# MPS and our FAISS searches are single threaded anyway.
+# MPS and the FAISS searches are single threaded anyway.
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 os.environ["OMP_NUM_THREADS"] = "1"
 import faiss  # noqa: E402,F401
@@ -60,7 +60,7 @@ def pick_device(name="auto"):
 
 
 def run_info(cfg):
-    """Everything we save next to a result file so it can be reproduced."""
+    """Everything saved next to a result file so it can be reproduced."""
     versions = {}
     for mod in ["numpy", "faiss", "torch", "transformers", "datasets"]:
         try:

@@ -326,7 +326,7 @@ def run_qa_eval(cfg, n_per_type=1000, extra_model=None, extra_only=False):
     else:
         results = run_qa(ctx, cfg, sample, CONDITIONS, model, tuned)
     if extra_model:
-        # skip conditions we already have, so their saved latencies stay real (not cache hits)
+        # skip conditions already saved, so their saved latencies stay real (not cache hits)
         todo = [c for c in ["closed_book", "rag"] if f"{c}_{extra_model}" not in results]
         for c, rows in run_qa(ctx, cfg, sample, todo, extra_model, tuned).items():
             results[f"{c}_{extra_model}"] = rows
@@ -416,7 +416,7 @@ def run_description_eval(cfg, n_images=100):
 
 def write_manual_review(rows, ctx, path, n=20, seed=42):
     if Path(path).exists():
-        print(f"  {path} exists, not overwriting (it may hold the team's ratings)")
+        print(f"  {path} exists, not overwriting (it may hold manual ratings)")
         return
     rag = [r for r in rows if r["condition"] == "rag"]
     pick = random.Random(seed).sample(rag, min(n, len(rag)))
@@ -604,7 +604,7 @@ def run_kb_size_eval(cfg, fractions=(0.1, 0.25, 0.5, 1.0), seeds=(42, 43, 44), n
         ax.errorbar(xs, [agg[f][m][0] for f in fractions], yerr=[agg[f][m][1] for f in fractions],
                     marker="o", capsize=3, label=m)
     ax.set(xscale="log", xlabel="train images in the knowledge base", ylabel="score", ylim=(0, 1),
-           title="How many described images do we need?")
+           title="How many described images are needed?")
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
