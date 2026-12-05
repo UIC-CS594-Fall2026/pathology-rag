@@ -212,7 +212,7 @@ class ExtractiveGenerator:
                 organ_w[o] += w
             for q in nb["qa"]:
                 a = normalize_answer(q["a"])
-                if q["type"] == "open" and len(a) > 2 and not a.isdigit():
+                if q["type"] == "open" and len(a) > 2 and not q["q"].lower().startswith("how many"):
                     finding_w[a] += w
                     finding_refs[a].add(i)
         parts = []
