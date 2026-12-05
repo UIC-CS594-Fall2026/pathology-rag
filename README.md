@@ -1,6 +1,8 @@
 # Pathology RAG: describing pathology images from similar described images
 
-CS 594 Vector Databases, UIC, Fall 2026. Research and teaching use only. Nothing here is a diagnosis.
+CS 594: Vector Databases, University of Illinois Chicago, Fall 2026. Instructor: A. Asudeh. Course website: https://asudeh.github.io/teaching/archive/cs594fall26
+
+Research and teaching use only. Nothing here is a diagnosis.
 
 We embed PathVQA images with PLIP, keep them in our own FAISS + SQLite vector store, and for a new image retrieve the most similar described training images. Their QA pairs become evidence for a local LLM that writes a cited description and answers questions. Three findings:
 
@@ -104,7 +106,9 @@ Index benchmark. Exact search over 19,654 QA vectors already takes 0.49 ms. On a
 
 What did not work: llama3.2 paraphrases instead of copying the reference wording, and it answers "yes" to only 22.2% of yes/no questions when 54.0% of the true answers are "yes". In a typical confident failure, a bone image's neighbors are all lung and the model describes lung (`results/failure_cases.md`).
 
-Limitations. PathVQA images are textbook figures, not whole slide images, and QA pairs only approximate descriptions. Fact recall counts exact phrases, so paraphrases score zero. Organ tags are heuristic. The LLM never sees the image, so it repeats the neighbors' mistakes. We ran a 3B model on one laptop, and the 20 description manual review (`results/manual_review.csv`) is not done yet. PLIP's terms rule out clinical use.
+## Known limitations
+
+PathVQA images are textbook figures, not whole slide images, and QA pairs only approximate descriptions. Fact recall counts exact phrases, so paraphrases score zero. Organ tags are heuristic. The LLM never sees the image, so it repeats the neighbors' mistakes. We ran a 3B model on one laptop, and the 20 description manual review (`results/manual_review.csv`) is not done yet. PLIP's terms rule out clinical use.
 
 ## AI usage
 
