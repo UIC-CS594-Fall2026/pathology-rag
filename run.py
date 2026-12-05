@@ -165,6 +165,23 @@ def cmd_eval(cfg, rest):
             ev.run_kb_size_eval(cfg)
 
 
+def cmd_bench(cfg, rest):
+    from pathology_rag import bench
+    p = argparse.ArgumentParser()
+    p.add_argument("--part", default="all", help="D, E, H or all")
+    p.add_argument("--n-synthetic", type=int, default=200_000)
+    a = p.parse_args(rest)
+    parts = ["D", "H", "E"] if a.part == "all" else a.part.upper().split(",")
+    for part in parts:
+        print(f"== {part} ==", flush=True)
+        if part == "D":
+            bench.run_index_bench(cfg, a.n_synthetic)
+        elif part == "H":
+            bench.run_crossmodal_bench(cfg, a.n_synthetic)
+        elif part == "E":
+            bench.run_latency_bench(cfg)
+
+
 def cmd_app(cfg, rest):
     import subprocess
     app = Path(__file__).parent / "app" / "streamlit_app.py"
