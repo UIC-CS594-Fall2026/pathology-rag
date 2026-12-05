@@ -1,0 +1,128 @@
+{
+  "n_images": 100,
+  "model": "llama3.2:latest",
+  "summary": {
+    "rag": {
+      "fact_recall": {
+        "mean": 0.2534,
+        "ci95": [
+          0.1809,
+          0.3215
+        ],
+        "n": 100
+      },
+      "organ_hit_rate": {
+        "mean": 0.4828,
+        "ci95": [
+          0.3793,
+          0.5862
+        ],
+        "n": 87
+      }
+    },
+    "closed_book": {
+      "fact_recall": {
+        "mean": 0.015,
+        "ci95": [
+          0.0,
+          0.035
+        ],
+        "n": 100
+      },
+      "organ_hit_rate": {
+        "mean": 0.1264,
+        "ci95": [
+          0.0575,
+          0.1954
+        ],
+        "n": 87
+      }
+    },
+    "extractive": {
+      "fact_recall": {
+        "mean": 0.3485,
+        "ci95": [
+          0.2774,
+          0.4146
+        ],
+        "n": 100
+      },
+      "organ_hit_rate": {
+        "mean": 0.6782,
+        "ci95": [
+          0.5747,
+          0.7701
+        ],
+        "n": 87
+      }
+    }
+  },
+  "run": {
+    "timestamp": "2026-12-05 01:13:11",
+    "seed": 42,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "numpy": "2.4.6",
+      "faiss": "1.16.1",
+      "torch": "2.15.0",
+      "transformers": "5.26.0",
+      "datasets": "5.2.0"
+    },
+    "config": {
+      "seed": 42,
+      "paths": {
+        "data": "data",
+        "images": "data/images",
+        "records": "data/records.jsonl",
+        "embeddings": "data/embeddings",
+        "indexes": "indexes",
+        "cache": ".cache",
+        "results": "results"
+      },
+      "dataset": {
+        "name": "flaviagiammarino/path-vqa",
+        "splits": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "embedding": {
+        "model": "vinid/plip",
+        "dim": 512,
+        "batch_size": 64,
+        "device": "auto"
+      },
+      "index": {
+        "type": "hnsw",
+        "hnsw_m": 32,
+        "hnsw_ef_construction": 200,
+        "hnsw_ef_search": 64,
+        "ivf_nlist": 0,
+        "ivf_nprobe": 8,
+        "pq_m": 16,
+        "pq_bits": 8,
+        "prefilter_max_rows": 2000
+      },
+      "retrieval": {
+        "k_images": 10,
+        "n_qa": 12,
+        "question_weight": 0.5
+      },
+      "generation": {
+        "backend": "ollama",
+        "model": "llama3.2:latest",
+        "demo_model": "qwen2.5:7b",
+        "ollama_url": "http://localhost:11434",
+        "temperature": 0,
+        "num_ctx": 4096,
+        "timeout": 300
+      },
+      "abstain": {
+        "threshold": null
+      }
+    }
+  }
+}

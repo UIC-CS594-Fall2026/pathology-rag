@@ -313,21 +313,31 @@ def load_tuned(cfg):
     return {"k": r["k_images"], "n": r["n_qa"], "weight": r["question_weight"]}
 
 
-def run_qa_eval(cfg, n_per_type=1000, extra_model=None):
+def run_qa_eval(cfg, n_per_type=1000, extra_model=None, extra_only=False):
+    """extra_only: keep the saved predictions and only add the extra model's conditions."""
     out_dir = Path(cfg["paths"]["results"])
     ctx = EvalContext(cfg)
     tuned = load_tuned(cfg)
     sample = qa_sample(ctx, "test", n_per_type, cfg["seed"])
     model = cfg["generation"]["model"]
     print(f"B: {len(sample)} test QA pairs, model {model}, tuned {tuned}")
-    results = run_qa(ctx, cfg, sample, CONDITIONS, model, tuned)
+    if extra_only:
+        results = json.load(open(out_dir / "B_qa_predictions.json"))
+    else:
+        results = run_qa(ctx, cfg, sample, CONDITIONS, model, tuned)
     if extra_model:
-        results[f"rag_{extra_model}"] = run_qa(ctx, cfg, sample, ["rag"], extra_model, tuned)["rag"]
+        # skip conditions we already have, so their saved latencies stay real (not cache hits)
+        todo = [c for c in ["closed_book", "rag"] if f"{c}_{extra_model}" not in results]
+        for c, rows in run_qa(ctx, cfg, sample, todo, extra_model, tuned).items():
+            results[f"{c}_{extra_model}"] = rows
     summary = {c: score_rows(rows) for c, rows in results.items()}
     # latency without cache hits, for an honest number on reruns
     for c, rows in results.items():
         fresh = [r["seconds"] for r in rows if not r["cached"]]
         summary[c]["latency_uncached_mean_s"] = round(float(np.mean(fresh)), 4) if fresh else None
+        rows_yn = [r for r in rows if r["type"] == "yesno"]
+        summary[c]["yes_share_of_yesno_predictions"] = round(
+            float(np.mean([normalize_answer(r["pred"]) == "yes" for r in rows_yn])), 4) if rows_yn else None
     out = {"model": model, "tuned": tuned, "n_pairs": len(sample), "summary": summary, "run": run_info(cfg)}
     save_json(out, out_dir / "B_qa.json")
     save_json(results, out_dir / "B_qa_predictions.json")

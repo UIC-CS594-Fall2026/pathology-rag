@@ -1,0 +1,260 @@
+{
+  "model": "llama3.2:latest",
+  "tuned": {
+    "k": 10,
+    "weight": 0.5,
+    "n": 12,
+    "recall": 0.5126
+  },
+  "n_pairs": 2000,
+  "summary": {
+    "closed_book": {
+      "yesno_accuracy": {
+        "mean": 0.488,
+        "ci95": [
+          0.46,
+          0.522
+        ],
+        "n": 1000
+      },
+      "open_exact_match": {
+        "mean": 0.001,
+        "ci95": [
+          0.0,
+          0.003
+        ],
+        "n": 1000
+      },
+      "open_token_f1": {
+        "mean": 0.0179,
+        "ci95": [
+          0.0133,
+          0.0232
+        ],
+        "n": 1000
+      },
+      "open_contains": {
+        "mean": 0.006,
+        "ci95": [
+          0.002,
+          0.011
+        ],
+        "n": 1000
+      },
+      "latency_mean_s": 0.0382,
+      "latency_uncached_mean_s": 0.0761
+    },
+    "extractive": {
+      "yesno_accuracy": {
+        "mean": 0.593,
+        "ci95": [
+          0.561,
+          0.623
+        ],
+        "n": 1000
+      },
+      "open_exact_match": {
+        "mean": 0.245,
+        "ci95": [
+          0.219,
+          0.272
+        ],
+        "n": 1000
+      },
+      "open_token_f1": {
+        "mean": 0.2701,
+        "ci95": [
+          0.2443,
+          0.2971
+        ],
+        "n": 1000
+      },
+      "open_contains": {
+        "mean": 0.248,
+        "ci95": [
+          0.222,
+          0.275
+        ],
+        "n": 1000
+      },
+      "latency_mean_s": 0.0003,
+      "latency_uncached_mean_s": 0.0003
+    },
+    "rag": {
+      "yesno_accuracy": {
+        "mean": 0.598,
+        "ci95": [
+          0.569,
+          0.631
+        ],
+        "n": 1000
+      },
+      "open_exact_match": {
+        "mean": 0.01,
+        "ci95": [
+          0.004,
+          0.016
+        ],
+        "n": 1000
+      },
+      "open_token_f1": {
+        "mean": 0.115,
+        "ci95": [
+          0.1016,
+          0.128
+        ],
+        "n": 1000
+      },
+      "open_contains": {
+        "mean": 0.16,
+        "ci95": [
+          0.137,
+          0.182
+        ],
+        "n": 1000
+      },
+      "latency_mean_s": 0.1529,
+      "latency_uncached_mean_s": 0.1647
+    },
+    "rag_random": {
+      "yesno_accuracy": {
+        "mean": 0.497,
+        "ci95": [
+          0.468,
+          0.528
+        ],
+        "n": 1000
+      },
+      "open_exact_match": {
+        "mean": 0.004,
+        "ci95": [
+          0.001,
+          0.008
+        ],
+        "n": 1000
+      },
+      "open_token_f1": {
+        "mean": 0.0338,
+        "ci95": [
+          0.0262,
+          0.0417
+        ],
+        "n": 1000
+      },
+      "open_contains": {
+        "mean": 0.031,
+        "ci95": [
+          0.02,
+          0.043
+        ],
+        "n": 1000
+      },
+      "latency_mean_s": 0.1492,
+      "latency_uncached_mean_s": 0.1495
+    },
+    "rag_qwen2.5:7b": {
+      "yesno_accuracy": {
+        "mean": 0.729,
+        "ci95": [
+          0.7,
+          0.757
+        ],
+        "n": 1000
+      },
+      "open_exact_match": {
+        "mean": 0.137,
+        "ci95": [
+          0.116,
+          0.158
+        ],
+        "n": 1000
+      },
+      "open_token_f1": {
+        "mean": 0.2081,
+        "ci95": [
+          0.1855,
+          0.2299
+        ],
+        "n": 1000
+      },
+      "open_contains": {
+        "mean": 0.194,
+        "ci95": [
+          0.171,
+          0.218
+        ],
+        "n": 1000
+      },
+      "latency_mean_s": 0.2663,
+      "latency_uncached_mean_s": 0.2868
+    }
+  },
+  "run": {
+    "timestamp": "2026-12-05 01:09:50",
+    "seed": 42,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "numpy": "2.4.6",
+      "faiss": "1.16.1",
+      "torch": "2.15.0",
+      "transformers": "5.26.0",
+      "datasets": "5.2.0"
+    },
+    "config": {
+      "seed": 42,
+      "paths": {
+        "data": "data",
+        "images": "data/images",
+        "records": "data/records.jsonl",
+        "embeddings": "data/embeddings",
+        "indexes": "indexes",
+        "cache": ".cache",
+        "results": "results"
+      },
+      "dataset": {
+        "name": "flaviagiammarino/path-vqa",
+        "splits": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "embedding": {
+        "model": "vinid/plip",
+        "dim": 512,
+        "batch_size": 64,
+        "device": "auto"
+      },
+      "index": {
+        "type": "hnsw",
+        "hnsw_m": 32,
+        "hnsw_ef_construction": 200,
+        "hnsw_ef_search": 64,
+        "ivf_nlist": 0,
+        "ivf_nprobe": 8,
+        "pq_m": 16,
+        "pq_bits": 8,
+        "prefilter_max_rows": 2000
+      },
+      "retrieval": {
+        "k_images": 10,
+        "n_qa": 12,
+        "question_weight": 0.5
+      },
+      "generation": {
+        "backend": "ollama",
+        "model": "llama3.2:latest",
+        "demo_model": "qwen2.5:7b",
+        "ollama_url": "http://localhost:11434",
+        "temperature": 0,
+        "num_ctx": 4096,
+        "timeout": 300
+      },
+      "abstain": {
+        "threshold": null
+      }
+    }
+  }
+}

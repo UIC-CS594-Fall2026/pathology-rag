@@ -1,0 +1,11 @@
+{
+  "signal": "answer_agreement",
+  "value": 0.2013,
+  "target_coverage": 0.8,
+  "validation_aurc": {
+    "top1": 0.6265,
+    "gap": 0.5932,
+    "organ_agreement": 0.5854,
+    "answer_agreement": 0.5839
+  }
+}
