@@ -1,0 +1,201 @@
+{
+  "validation": [
+    {
+      "id": "d23303094923e34d",
+      "train_match": "ed536e1c3caa205f",
+      "cosine": 0.9888,
+      "pixel_diff": 8.4
+    },
+    {
+      "id": "7224039ace1c6e8b",
+      "train_match": "b44d7c3d5dc0b053",
+      "cosine": 0.9939,
+      "pixel_diff": 4.64
+    },
+    {
+      "id": "a9b4804b5ac190e1",
+      "train_match": "bded883ada7cce24",
+      "cosine": 0.9767,
+      "pixel_diff": 8.14
+    },
+    {
+      "id": "970e74759ac1ad5a",
+      "train_match": "be65fe9d12bb1ecd",
+      "cosine": 0.9969,
+      "pixel_diff": 3.68
+    },
+    {
+      "id": "1918c749496dc0fb",
+      "train_match": "0a995db73550b337",
+      "cosine": 0.9923,
+      "pixel_diff": 4.02
+    },
+    {
+      "id": "e30852debdbc4e00",
+      "train_match": "9cfb24bd900ad456",
+      "cosine": 0.9817,
+      "pixel_diff": 7.31
+    },
+    {
+      "id": "8793469a7e937b6d",
+      "train_match": "f1a90853103f54ea",
+      "cosine": 0.9882,
+      "pixel_diff": 5.5
+    },
+    {
+      "id": "cd04ee1f0c59534b",
+      "train_match": "88341d61ba98e07c",
+      "cosine": 0.9975,
+      "pixel_diff": 3.67
+    },
+    {
+      "id": "4df93cc88579e2aa",
+      "train_match": "07c06e14fab9ebf3",
+      "cosine": 0.9958,
+      "pixel_diff": 5.5
+    },
+    {
+      "id": "34e561e9bcc36cd4",
+      "train_match": "380b3d9adf7ebcc7",
+      "cosine": 0.9969,
+      "pixel_diff": 0.76
+    },
+    {
+      "id": "946f68f6bb9b2e61",
+      "train_match": "946f68f6bb9b2e61",
+      "cosine": 1.0,
+      "pixel_diff": 0.0
+    }
+  ],
+  "test": [
+    {
+      "id": "328622538418fa3b",
+      "train_match": "53556fa949e15755",
+      "cosine": 0.9883,
+      "pixel_diff": 4.91
+    },
+    {
+      "id": "cb9a2ccd72421fb3",
+      "train_match": "33ec8350ea2fff85",
+      "cosine": 0.9805,
+      "pixel_diff": 7.38
+    },
+    {
+      "id": "0e969d332e3d5e20",
+      "train_match": "cf6d6634a415da49",
+      "cosine": 0.996,
+      "pixel_diff": 5.56
+    },
+    {
+      "id": "a76f0718789f48c9",
+      "train_match": "6d05fbe7ba8052fc",
+      "cosine": 0.9969,
+      "pixel_diff": 3.01
+    },
+    {
+      "id": "237f0ef4b068ead4",
+      "train_match": "d792197dbfa1b39b",
+      "cosine": 0.9963,
+      "pixel_diff": 6.05
+    },
+    {
+      "id": "e19c01a632d68c54",
+      "train_match": "be9840f3d7730ec1",
+      "cosine": 0.9976,
+      "pixel_diff": 1.89
+    },
+    {
+      "id": "829f5642c997541b",
+      "train_match": "681b8b2ac754498a",
+      "cosine": 0.9888,
+      "pixel_diff": 6.84
+    },
+    {
+      "id": "21036c15cd621e6a",
+      "train_match": "6a1bede9b9476aa4",
+      "cosine": 0.9852,
+      "pixel_diff": 3.59
+    },
+    {
+      "id": "127909db0277b6f1",
+      "train_match": "431b43967bcbcec6",
+      "cosine": 0.9808,
+      "pixel_diff": 6.02
+    },
+    {
+      "id": "81bc8274f324afb8",
+      "train_match": "37353ec37a3ac3ef",
+      "cosine": 0.9981,
+      "pixel_diff": 1.4
+    }
+  ],
+  "rule": "PLIP cosine >= 0.97 to a train image and mean 64x64 grayscale pixel diff < 10",
+  "run": {
+    "timestamp": "2026-12-05 00:38:15",
+    "seed": 42,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "numpy": "2.4.6",
+      "faiss": "1.16.1",
+      "torch": "2.15.0",
+      "transformers": "5.26.0",
+      "datasets": "5.2.0"
+    },
+    "config": {
+      "seed": 42,
+      "paths": {
+        "data": "data",
+        "images": "data/images",
+        "records": "data/records.jsonl",
+        "embeddings": "data/embeddings",
+        "indexes": "indexes",
+        "cache": ".cache",
+        "results": "results"
+      },
+      "dataset": {
+        "name": "flaviagiammarino/path-vqa",
+        "splits": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "embedding": {
+        "model": "vinid/plip",
+        "dim": 512,
+        "batch_size": 64,
+        "device": "auto"
+      },
+      "index": {
+        "type": "hnsw",
+        "hnsw_m": 32,
+        "hnsw_ef_construction": 200,
+        "hnsw_ef_search": 64,
+        "ivf_nlist": 0,
+        "ivf_nprobe": 8,
+        "pq_m": 16,
+        "pq_bits": 8,
+        "prefilter_max_rows": 2000
+      },
+      "retrieval": {
+        "k_images": 5,
+        "n_qa": 12,
+        "question_weight": 0.5
+      },
+      "generation": {
+        "backend": "ollama",
+        "model": "llama3.2:latest",
+        "demo_model": "qwen2.5:7b",
+        "ollama_url": "http://localhost:11434",
+        "temperature": 0,
+        "num_ctx": 4096,
+        "timeout": 300
+      },
+      "abstain": {
+        "threshold": null
+      }
+    }
+  }
+}

@@ -70,8 +70,15 @@ def run_info(cfg):
         "platform": platform.platform(),
         "machine": platform.machine(),
         "versions": versions,
-        "config": cfg,
+        "config": relative_paths(cfg),
     }
+
+
+def relative_paths(cfg):
+    # don't write absolute paths from this laptop into result files
+    out = dict(cfg)
+    out["paths"] = {k: os.path.relpath(v, ROOT) for k, v in cfg["paths"].items()}
+    return out
 
 
 def save_json(obj, path):

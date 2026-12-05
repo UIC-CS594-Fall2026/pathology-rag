@@ -177,3 +177,28 @@ def group_by_split(records):
     for r in records:
         out[r["split"]].append(r)
     return out
+
+
+def find_near_duplicates(records, img_vecs, img_ids, query_split, cos_min=0.97, pix_max=10.0):
+    """Images in query_split that are the same photo as a train image (re-cropped or re-encoded).
+
+    PLIP cosine finds candidates, then a 64x64 grayscale pixel difference confirms
+    them, since different photos of the same organ can also have high cosine.
+    """
+    rec = {(r["split"], r["id"]): r for r in records}
+    train = [i for i, (s, _) in enumerate(img_ids) if s == "train"]
+    query = [i for i, (s, _) in enumerate(img_ids) if s == query_split]
+    sims = img_vecs[query] @ img_vecs[train].T
+    found = []
+    for qi, row in zip(query, sims):
+        best = int(row.argmax())
+        if row[best] < cos_min:
+            continue
+        a, b = rec[tuple(img_ids[qi])], rec[tuple(img_ids[train[best]])]
+        pa = np.asarray(Image.open(a["path"]).convert("L").resize((64, 64)), dtype=np.float32)
+        pb = np.asarray(Image.open(b["path"]).convert("L").resize((64, 64)), dtype=np.float32)
+        diff = float(np.abs(pa - pb).mean())
+        if diff < pix_max:
+            found.append({"id": a["id"], "train_match": b["id"], "cosine": round(float(row[best]), 4),
+                          "pixel_diff": round(diff, 2)})
+    return found

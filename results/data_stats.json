@@ -420,7 +420,7 @@
     "validation-test": 2
   },
   "run": {
-    "timestamp": "2026-12-05 00:33:29",
+    "timestamp": "2026-12-05 00:38:37",
     "seed": 42,
     "python": "3.11.15",
     "platform": "macOS-27.2.1-arm64-arm-64bit",
@@ -435,13 +435,13 @@
     "config": {
       "seed": 42,
       "paths": {
-        "data": "/Users/shaunak/Projects/pathology-rag/data",
-        "images": "/Users/shaunak/Projects/pathology-rag/data/images",
-        "records": "/Users/shaunak/Projects/pathology-rag/data/records.jsonl",
-        "embeddings": "/Users/shaunak/Projects/pathology-rag/data/embeddings",
-        "indexes": "/Users/shaunak/Projects/pathology-rag/indexes",
-        "cache": "/Users/shaunak/Projects/pathology-rag/.cache",
-        "results": "/Users/shaunak/Projects/pathology-rag/results"
+        "data": "data",
+        "images": "data/images",
+        "records": "data/records.jsonl",
+        "embeddings": "data/embeddings",
+        "indexes": "indexes",
+        "cache": ".cache",
+        "results": "results"
       },
       "dataset": {
         "name": "flaviagiammarino/path-vqa",
