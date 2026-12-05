@@ -1,0 +1,16 @@
+{
+  "what": "fresh clone of the repo, then prepare && embed && index with the README commands",
+  "date": "2026-12-05",
+  "machine": "Apple M5 Pro, 24 GB, macOS",
+  "install_seconds_warm_pip_cache": 26,
+  "rebuild_seconds": 217,
+  "disk_mb": {
+    "data": 827,
+    "indexes": 99,
+    "hf_datasets_cache": 5734,
+    "hf_hub_cache": 1921,
+    "venv": 1450,
+    "total": 10044
+  },
+  "tests": "16 passed"
+}

@@ -185,5 +185,119 @@
         "threshold": null
       }
     }
+  },
+  "summary": {
+    "0.1": {
+      "train_images": 260,
+      "seeds": 3,
+      "organ_p@5": {
+        "mean": 0.2812,
+        "std": 0.0183
+      },
+      "image_answer_recall@5": {
+        "mean": 0.3018,
+        "std": 0.0068
+      },
+      "question_aware_recall": {
+        "mean": 0.3485,
+        "std": 0.0074
+      },
+      "rag_yesno_accuracy": {
+        "mean": 0.5433,
+        "std": 0.0115
+      },
+      "rag_open_token_f1": {
+        "mean": 0.0846,
+        "std": 0.006
+      },
+      "rag_open_exact_match": {
+        "mean": 0.012,
+        "std": 0.0028
+      }
+    },
+    "0.25": {
+      "train_images": 650,
+      "seeds": 3,
+      "organ_p@5": {
+        "mean": 0.3408,
+        "std": 0.0152
+      },
+      "image_answer_recall@5": {
+        "mean": 0.3654,
+        "std": 0.0067
+      },
+      "question_aware_recall": {
+        "mean": 0.4154,
+        "std": 0.0036
+      },
+      "rag_yesno_accuracy": {
+        "mean": 0.5673,
+        "std": 0.0109
+      },
+      "rag_open_token_f1": {
+        "mean": 0.1022,
+        "std": 0.0032
+      },
+      "rag_open_exact_match": {
+        "mean": 0.0187,
+        "std": 0.0009
+      }
+    },
+    "0.5": {
+      "train_images": 1300,
+      "seeds": 3,
+      "organ_p@5": {
+        "mean": 0.3836,
+        "std": 0.0038
+      },
+      "image_answer_recall@5": {
+        "mean": 0.4228,
+        "std": 0.0078
+      },
+      "question_aware_recall": {
+        "mean": 0.4628,
+        "std": 0.012
+      },
+      "rag_yesno_accuracy": {
+        "mean": 0.5727,
+        "std": 0.0038
+      },
+      "rag_open_token_f1": {
+        "mean": 0.1067,
+        "std": 0.0049
+      },
+      "rag_open_exact_match": {
+        "mean": 0.0167,
+        "std": 0.0019
+      }
+    },
+    "1.0": {
+      "train_images": 2599,
+      "seeds": 1,
+      "organ_p@5": {
+        "mean": 0.4454,
+        "std": 0.0
+      },
+      "image_answer_recall@5": {
+        "mean": 0.4846,
+        "std": 0.0
+      },
+      "question_aware_recall": {
+        "mean": 0.5257,
+        "std": 0.0
+      },
+      "rag_yesno_accuracy": {
+        "mean": 0.584,
+        "std": 0.0
+      },
+      "rag_open_token_f1": {
+        "mean": 0.124,
+        "std": 0.0
+      },
+      "rag_open_exact_match": {
+        "mean": 0.018,
+        "std": 0.0
+      }
+    }
   }
 }
