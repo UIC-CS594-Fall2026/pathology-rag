@@ -11,6 +11,8 @@ import yaml
 
 # torch and faiss both ship OpenMP on macOS, and loading both can abort the process
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+# faiss has to be loaded before torch on macOS, otherwise HNSW search segfaults
+import faiss  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parents[2]
 # keep Hugging Face downloads inside the project

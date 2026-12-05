@@ -62,5 +62,19 @@ def cmd_embed(cfg, rest):
     save_json(leak, Path(cfg["paths"]["results"]) / "leakage.json")
 
 
+def cmd_index(cfg, rest):
+    from pathology_rag.data import load_records
+    from pathology_rag.store import build_collections
+    p = argparse.ArgumentParser()
+    p.add_argument("--type", default=None, help="flat, hnsw, ivf_flat or ivf_pq")
+    a = p.parse_args(rest)
+    records = load_records(cfg["paths"]["records"])
+    images, qa = build_collections(cfg, records, cfg["paths"]["embeddings"], a.type)
+    for name, store in [("images", images), ("qa", qa)]:
+        store.save(Path(cfg["paths"]["indexes"]) / name)
+        print(f"{name}: {len(store)} vectors, {store.index_type}, built in {store.build_seconds:.2f}s, "
+              f"{store.index_bytes() / 1e6:.1f} MB")
+
+
 if __name__ == "__main__":
     main()
