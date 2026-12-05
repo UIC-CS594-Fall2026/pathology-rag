@@ -10,11 +10,7 @@ We embed PathVQA images with PLIP, keep them in our own FAISS + SQLite vector st
 2. **Refusing helps descriptions more than answers.** Abstaining when the neighbors disagree (threshold set on validation) keeps 78.0% of test images and raises description fact recall from 0.253 to 0.325. For single questions the gain is small (0.356 to 0.362).
 3. **Text queries are out of distribution for the image index.** On a 200,000 vector image set, HNSW at efSearch 64 finds 0.987 of the true top 10 for image queries but 0.673 for text queries. Text needs about 8 times the efSearch (256 vs 32) or nprobe (64 vs 8) to reach 0.9 recall.
 
-Video demo: TBD
-
-## Team
-
-TBD (names and individual contributions)
+Video demo: 
 
 ## Problem and objectives
 
