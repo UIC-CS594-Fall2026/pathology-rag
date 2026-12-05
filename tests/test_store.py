@@ -69,3 +69,13 @@ def test_save_and_load(tmp_path, index_type):
     after = loaded.search(vecs[:5], k=5)
     assert [[m["item_id"] for _, m in r] for r in before] == [[m["item_id"] for _, m in r] for r in after]
     assert loaded.get(["img0"])[0]["organs"] == ["nervous"]
+
+
+def test_tie_aware_recall_counts_duplicate_vectors():
+    from pathology_rag.bench import ground_truth, recall_at_k
+    base = normalize(np.vstack([np.ones((15, 8)), np.random.default_rng(1).standard_normal((50, 8))]))
+    q = base[:1]
+    kth = ground_truth(base, q, k=10)
+    # rows 0..14 are identical, so any 10 of them are a correct answer
+    assert recall_at_k(np.array([list(range(5, 15))]), kth, base, q) == 1.0
+    assert recall_at_k(np.array([list(range(20, 30))]), kth, base, q) < 0.5

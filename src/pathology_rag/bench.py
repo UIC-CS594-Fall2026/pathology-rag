@@ -43,9 +43,10 @@ def synthetic(base, n, seed=42, noise=0.1):
 
 
 def ground_truth(base, queries, k=10):
+    """Exact similarity of the k-th nearest neighbor for every query."""
     index = faiss.IndexFlatIP(base.shape[1])
     index.add(base)
-    return index.search(queries, k)[1]
+    return index.search(queries, k)[0][:, -1]
 
 
 def time_queries(index, queries, k=10):
@@ -59,9 +60,17 @@ def time_queries(index, queries, k=10):
     return np.array(found), np.array(lat) * 1000
 
 
-def recall_at_k(found, truth):
-    k = truth.shape[1]
-    return float(np.mean([len(set(f[:k]) & set(t)) / k for f, t in zip(found, truth)]))
+def recall_at_k(found, kth_sim, base, queries):
+    """Tie aware recall@k: a returned item counts if its true similarity is at least the
+    exact k-th neighbor's. PathVQA has many identical QA texts, and plain id overlap
+    would punish an index for returning a different copy of the same vector."""
+    k = found.shape[1]
+    hits = []
+    for f, q, kth in zip(found, queries, kth_sim):
+        f = f[f >= 0]
+        sims = base[f] @ q
+        hits.append(min(int((sims >= kth - 1e-5).sum()), k) / k)
+    return float(np.mean(hits))
 
 
 def sweep(base, query_sets, params, k=10, types=("flat", "hnsw", "ivf_flat", "ivf_pq")):
@@ -92,7 +101,7 @@ def sweep(base, query_sets, params, k=10, types=("flat", "hnsw", "ivf_flat", "iv
                 for qname, q in query_sets.items():
                     found, lat = time_queries(index, q, k)
                     rows.append({"index": label, "param": s, "queries": qname,
-                                 "recall@10": round(recall_at_k(found, truths[qname]), 4),
+                                 "recall@10": round(recall_at_k(found, truths[qname], base, q), 4),
                                  "latency_mean_ms": round(float(lat.mean()), 4),
                                  "latency_p95_ms": round(float(np.percentile(lat, 95)), 4),
                                  "build_s": round(build_s, 2), "size_mb": round(size_mb, 2), "n": len(base)})
@@ -131,7 +140,7 @@ def run_index_bench(cfg, n_synthetic=200_000, n_queries=1000):
 
 def write_bench_md(rows, path):
     lines = ["# D. Vector index benchmark", "",
-             "Recall@10 against exact search, single thread, one query at a time.", ""]
+             "Recall@10 against exact search (tie aware), single thread, one query at a time.", ""]
     for ds in dict.fromkeys(r["dataset"] for r in rows):
         lines += [f"## {ds}", "", "| index | param | recall@10 | mean ms | p95 ms | build s | size MB |",
                   "|---|---|---|---|---|---|---|"]

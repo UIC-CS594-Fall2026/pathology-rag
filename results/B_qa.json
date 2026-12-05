@@ -42,7 +42,8 @@
         "n": 1000
       },
       "latency_mean_s": 0.0382,
-      "latency_uncached_mean_s": 0.0761
+      "latency_uncached_mean_s": 0.0761,
+      "yes_share_of_yesno_predictions": 0.166
     },
     "extractive": {
       "yesno_accuracy": {
@@ -78,7 +79,8 @@
         "n": 1000
       },
       "latency_mean_s": 0.0003,
-      "latency_uncached_mean_s": 0.0003
+      "latency_uncached_mean_s": 0.0003,
+      "yes_share_of_yesno_predictions": 0.733
     },
     "rag": {
       "yesno_accuracy": {
@@ -114,7 +116,8 @@
         "n": 1000
       },
       "latency_mean_s": 0.1529,
-      "latency_uncached_mean_s": 0.1647
+      "latency_uncached_mean_s": 0.1647,
+      "yes_share_of_yesno_predictions": 0.222
     },
     "rag_random": {
       "yesno_accuracy": {
@@ -150,7 +153,8 @@
         "n": 1000
       },
       "latency_mean_s": 0.1492,
-      "latency_uncached_mean_s": 0.1495
+      "latency_uncached_mean_s": 0.1495,
+      "yes_share_of_yesno_predictions": 0.127
     },
     "rag_qwen2.5:7b": {
       "yesno_accuracy": {
@@ -186,11 +190,50 @@
         "n": 1000
       },
       "latency_mean_s": 0.2663,
-      "latency_uncached_mean_s": 0.2868
+      "latency_uncached_mean_s": 0.2868,
+      "yes_share_of_yesno_predictions": 0.307
+    },
+    "closed_book_qwen2.5:7b": {
+      "yesno_accuracy": {
+        "mean": 0.539,
+        "ci95": [
+          0.509,
+          0.571
+        ],
+        "n": 1000
+      },
+      "open_exact_match": {
+        "mean": 0.001,
+        "ci95": [
+          0.0,
+          0.003
+        ],
+        "n": 1000
+      },
+      "open_token_f1": {
+        "mean": 0.0236,
+        "ci95": [
+          0.0178,
+          0.0304
+        ],
+        "n": 1000
+      },
+      "open_contains": {
+        "mean": 0.016,
+        "ci95": [
+          0.009,
+          0.024
+        ],
+        "n": 1000
+      },
+      "latency_mean_s": 0.0727,
+      "latency_uncached_mean_s": 0.144,
+      "yes_share_of_yesno_predictions": 0.311
     }
   },
+  "gold_yes_share_of_yesno": 0.54,
   "run": {
-    "timestamp": "2026-12-05 01:09:50",
+    "timestamp": "2026-12-05 01:44:02",
     "seed": 42,
     "python": "3.11.15",
     "platform": "macOS-27.2.1-arm64-arm-64bit",
