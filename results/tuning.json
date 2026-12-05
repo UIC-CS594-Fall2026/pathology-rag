@@ -1,0 +1,168 @@
+{
+  "best": {
+    "k": 10,
+    "weight": 0.5,
+    "n": 12,
+    "recall": 0.5126
+  },
+  "grid": [
+    {
+      "k": 3,
+      "weight": 0.0,
+      "n": 12,
+      "recall": 0.36
+    },
+    {
+      "k": 3,
+      "weight": 0.25,
+      "n": 12,
+      "recall": 0.4152
+    },
+    {
+      "k": 3,
+      "weight": 0.5,
+      "n": 12,
+      "recall": 0.4158
+    },
+    {
+      "k": 3,
+      "weight": 1.0,
+      "n": 12,
+      "recall": 0.4158
+    },
+    {
+      "k": 3,
+      "weight": 2.0,
+      "n": 12,
+      "recall": 0.4161
+    },
+    {
+      "k": 5,
+      "weight": 0.0,
+      "n": 12,
+      "recall": 0.3606
+    },
+    {
+      "k": 5,
+      "weight": 0.25,
+      "n": 12,
+      "recall": 0.4523
+    },
+    {
+      "k": 5,
+      "weight": 0.5,
+      "n": 12,
+      "recall": 0.4532
+    },
+    {
+      "k": 5,
+      "weight": 1.0,
+      "n": 12,
+      "recall": 0.4532
+    },
+    {
+      "k": 5,
+      "weight": 2.0,
+      "n": 12,
+      "recall": 0.4532
+    },
+    {
+      "k": 10,
+      "weight": 0.0,
+      "n": 12,
+      "recall": 0.3606
+    },
+    {
+      "k": 10,
+      "weight": 0.25,
+      "n": 12,
+      "recall": 0.5106
+    },
+    {
+      "k": 10,
+      "weight": 0.5,
+      "n": 12,
+      "recall": 0.5126
+    },
+    {
+      "k": 10,
+      "weight": 1.0,
+      "n": 12,
+      "recall": 0.5119
+    },
+    {
+      "k": 10,
+      "weight": 2.0,
+      "n": 12,
+      "recall": 0.5123
+    }
+  ],
+  "run": {
+    "timestamp": "2026-12-05 00:47:55",
+    "seed": 42,
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "versions": {
+      "numpy": "2.4.6",
+      "faiss": "1.16.1",
+      "torch": "2.15.0",
+      "transformers": "5.26.0",
+      "datasets": "5.2.0"
+    },
+    "config": {
+      "seed": 42,
+      "paths": {
+        "data": "data",
+        "images": "data/images",
+        "records": "data/records.jsonl",
+        "embeddings": "data/embeddings",
+        "indexes": "indexes",
+        "cache": ".cache",
+        "results": "results"
+      },
+      "dataset": {
+        "name": "flaviagiammarino/path-vqa",
+        "splits": [
+          "train",
+          "validation",
+          "test"
+        ]
+      },
+      "embedding": {
+        "model": "vinid/plip",
+        "dim": 512,
+        "batch_size": 64,
+        "device": "auto"
+      },
+      "index": {
+        "type": "hnsw",
+        "hnsw_m": 32,
+        "hnsw_ef_construction": 200,
+        "hnsw_ef_search": 64,
+        "ivf_nlist": 0,
+        "ivf_nprobe": 8,
+        "pq_m": 16,
+        "pq_bits": 8,
+        "prefilter_max_rows": 2000
+      },
+      "retrieval": {
+        "k_images": 5,
+        "n_qa": 12,
+        "question_weight": 0.5
+      },
+      "generation": {
+        "backend": "ollama",
+        "model": "llama3.2:latest",
+        "demo_model": "qwen2.5:7b",
+        "ollama_url": "http://localhost:11434",
+        "temperature": 0,
+        "num_ctx": 4096,
+        "timeout": 300
+      },
+      "abstain": {
+        "threshold": null
+      }
+    }
+  }
+}

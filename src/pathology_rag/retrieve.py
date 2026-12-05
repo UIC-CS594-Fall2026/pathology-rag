@@ -74,9 +74,19 @@ class Retriever:
 
     def text_only_context(self, question_vec, n=12):
         """Baseline: the question against the qa collection, ignoring the image."""
-        hits = self.qa.search(question_vec, n)[0]
-        return [{"score": s, "image_sim": 0.0, "q_sim": s, "ref": i + 1, "image_id": m["image_id"],
-                 "q": m["q"], "a": m["a"], "type": m["type"]} for i, (s, m) in enumerate(hits)]
+        # many train QA pairs are word for word the same, so fetch extra and keep n distinct ones
+        hits = self.qa.search(question_vec, n * 20)[0]
+        out, seen = [], set()
+        for s, m in hits:
+            key = (m["q"].lower(), m["a"].lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"score": s, "image_sim": 0.0, "q_sim": s, "ref": len(out) + 1, "image_id": m["image_id"],
+                        "q": m["q"], "a": m["a"], "type": m["type"]})
+            if len(out) == n:
+                break
+        return out
 
 
 def confidence(neighbors):

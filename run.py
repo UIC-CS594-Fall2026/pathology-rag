@@ -143,6 +143,28 @@ def cmd_search(cfg, rest):
     print(f"{secs:.3f}s")
 
 
+def cmd_eval(cfg, rest):
+    from pathology_rag import evaluate as ev
+    p = argparse.ArgumentParser()
+    p.add_argument("--part", default="all", help="A, B, C, F, G or all (F needs B and C first)")
+    p.add_argument("--n-per-type", type=int, default=1000, help="B: yes/no and open questions each")
+    p.add_argument("--extra-model", default=None, help="B: also run RAG with this Ollama model")
+    a = p.parse_args(rest)
+    parts = ["A", "B", "C", "F", "G"] if a.part == "all" else a.part.upper().split(",")
+    for part in parts:
+        print(f"== {part} ==", flush=True)
+        if part == "A":
+            ev.run_retrieval_eval(cfg)
+        elif part == "B":
+            ev.run_qa_eval(cfg, a.n_per_type, a.extra_model)
+        elif part == "C":
+            ev.run_description_eval(cfg)
+        elif part == "F":
+            ev.run_abstention_eval(cfg)
+        elif part == "G":
+            ev.run_kb_size_eval(cfg)
+
+
 def cmd_app(cfg, rest):
     import subprocess
     app = Path(__file__).parent / "app" / "streamlit_app.py"

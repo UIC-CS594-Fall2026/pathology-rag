@@ -31,7 +31,7 @@ index:
   prefilter_max_rows: 2000   # filters keeping fewer rows than this use exact search on those rows
 
 retrieval:
-  k_images: 5           # neighbor images shown to the LLM
+  k_images: 10          # neighbor images, tuned on validation (results/tuning.json)
   n_qa: 12              # QA pairs kept for the prompt
   question_weight: 0.5  # weight of question similarity when scoring QA pairs
 
