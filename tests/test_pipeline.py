@@ -88,3 +88,4 @@ def test_answer_helpers(tmp_path):
     assert [x["refs"] for x in s] == [[1], [1, 2]]
     s = split_citations("Duct loss is seen [2, 1]. Also fibrosis [9].", nbs)
     assert [x["refs"] for x in s] == [[1, 2], []]
+    assert split_citations("Lung tissue [1-2].", nbs)[0]["refs"] == [1, 2]

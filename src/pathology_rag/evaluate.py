@@ -338,7 +338,9 @@ def run_qa_eval(cfg, n_per_type=1000, extra_model=None, extra_only=False):
         rows_yn = [r for r in rows if r["type"] == "yesno"]
         summary[c]["yes_share_of_yesno_predictions"] = round(
             float(np.mean([normalize_answer(r["pred"]) == "yes" for r in rows_yn])), 4) if rows_yn else None
-    out = {"model": model, "tuned": tuned, "n_pairs": len(sample), "summary": summary, "run": run_info(cfg)}
+    gold_yn = [normalize_answer(rec["qa"][j]["a"]) for rec, j in sample if rec["qa"][j]["type"] == "yesno"]
+    out = {"model": model, "tuned": tuned, "n_pairs": len(sample), "summary": summary,
+           "gold_yes_share_of_yesno": round(float(np.mean([a == "yes" for a in gold_yn])), 4), "run": run_info(cfg)}
     save_json(out, out_dir / "B_qa.json")
     save_json(results, out_dir / "B_qa_predictions.json")
     write_qa_md(out, out_dir / "B_qa.md")
@@ -544,6 +546,17 @@ def plot_abstention(rows, correct, desc, dfr, th, path):
 
 # ---------- G: knowledge base size ----------
 
+def kb_summary(rows):
+    metrics = [k for k in rows[0] if k not in ("fraction", "seed", "train_images")]
+    out = {}
+    for frac in dict.fromkeys(r["fraction"] for r in rows):
+        rs = [r for r in rows if r["fraction"] == frac]
+        out[str(frac)] = {"train_images": rs[0]["train_images"], "seeds": len(rs),
+                          **{m: {"mean": round(float(np.mean([r[m] for r in rs])), 4),
+                                 "std": round(float(np.std([r[m] for r in rs])), 4)} for m in metrics}}
+    return out
+
+
 def run_kb_size_eval(cfg, fractions=(0.1, 0.25, 0.5, 1.0), seeds=(42, 43, 44), n_per_type=500):
     out_dir = Path(cfg["paths"]["results"])
     full = EvalContext(cfg)
@@ -567,7 +580,8 @@ def run_kb_size_eval(cfg, fractions=(0.1, 0.25, 0.5, 1.0), seeds=(42, 43, 44), n
                          "rag_open_token_f1": s["open_token_f1"]["mean"],
                          "rag_open_exact_match": s["open_exact_match"]["mean"]})
             print("  G:", rows[-1], flush=True)
-    out = {"rows": rows, "n_qa_pairs": 2 * n_per_type, "tuned": tuned, "run": run_info(cfg)}
+    out = {"rows": rows, "summary": kb_summary(rows), "n_qa_pairs": 2 * n_per_type, "tuned": tuned,
+           "run": run_info(cfg)}
     save_json(out, out_dir / "G_kb_size.json")
     metrics = ["organ_p@5", "image_answer_recall@5", "question_aware_recall", "rag_yesno_accuracy",
                "rag_open_token_f1"]
@@ -597,3 +611,46 @@ def run_kb_size_eval(cfg, fractions=(0.1, 0.25, 0.5, 1.0), seeds=(42, 43, 44), n
     fig.savefig(out_dir / "figures" / "G_kb_size.png", dpi=150)
     plt.close(fig)
     return out
+
+
+# ---------- failure cases ----------
+
+def run_failure_cases(cfg, n=10):
+    """Descriptions that the abstention rule let through but that recovered no facts."""
+    from PIL import Image
+    out_dir = Path(cfg["paths"]["results"])
+    ctx = EvalContext(cfg)
+    tuned = load_tuned(cfg)
+    th = json.load(open(out_dir / "abstain" / "threshold.json"))
+    rows = [r for r in json.load(open(out_dir / "C_description_texts.json")) if r["condition"] == "rag"]
+    bad = [r for r in rows if r["confidence"][th["signal"]] >= th["value"] and r["fact_recall"] == 0]
+    bad.sort(key=lambda r: -r["confidence"][th["signal"]])
+    bad = bad[:n]
+    lines = ["# Failure cases", "",
+             f"RAG descriptions ({cfg['generation']['model']}) that passed the abstention rule "
+             f"({th['signal']} >= {th['value']}) but mention none of the image's open answers.", ""]
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(len(bad), 4, figsize=(9, 2.3 * len(bad)))
+    for i, r in enumerate(bad):
+        rec = ctx.by_key[("test", r["image_id"])]
+        nbs = ctx.neighbors(rec, tuned["k"])
+        truth = sorted({q["a"] for q in rec["qa"] if q["type"] == "open"})
+        lines += [f"## {i + 1}. {r['image_id']} ({', '.join(rec['organs']) or 'no organ tag'})", "",
+                  f"Ground truth open answers: {'; '.join(truth)}", "",
+                  "Top neighbors: " + "; ".join(
+                      f"[{j + 1}] {nb['score']:.3f} {next((q['a'] for q in nb['qa'] if q['type'] == 'open'), '')}"
+                      for j, nb in enumerate(nbs[:3])), "",
+                  "Output: " + r["text"].replace("\n", " "), ""]
+        paths = [rec["path"]] + [nb["path"] for nb in nbs[:3]]
+        titles = ["query"] + [f"[{j + 1}] {nbs[j]['score']:.2f}" for j in range(3)]
+        for ax, p, t in zip(axes[i], paths, titles):
+            ax.imshow(Image.open(p).convert("RGB"))
+            ax.set_title(t, fontsize=8)
+            ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out_dir / "figures" / "failure_cases.png", dpi=90)
+    plt.close(fig)
+    (out_dir / "failure_cases.md").write_text("\n".join(lines) + "\n")
+    return bad

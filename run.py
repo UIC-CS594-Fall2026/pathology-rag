@@ -146,12 +146,12 @@ def cmd_search(cfg, rest):
 def cmd_eval(cfg, rest):
     from pathology_rag import evaluate as ev
     p = argparse.ArgumentParser()
-    p.add_argument("--part", default="all", help="A, B, C, F, G or all (F needs B and C first)")
+    p.add_argument("--part", default="all", help="A, B, C, F, G, failures or all (F needs B and C first)")
     p.add_argument("--n-per-type", type=int, default=1000, help="B: yes/no and open questions each")
     p.add_argument("--extra-model", default=None, help="B: also run closed book and RAG with this Ollama model")
     p.add_argument("--extra-only", action="store_true", help="B: keep saved predictions, only add --extra-model")
     a = p.parse_args(rest)
-    parts = ["A", "B", "C", "F", "G"] if a.part == "all" else a.part.upper().split(",")
+    parts = ["A", "B", "C", "F", "G", "FAILURES"] if a.part == "all" else a.part.upper().split(",")
     for part in parts:
         print(f"== {part} ==", flush=True)
         if part == "A":
@@ -164,6 +164,8 @@ def cmd_eval(cfg, rest):
             ev.run_abstention_eval(cfg)
         elif part == "G":
             ev.run_kb_size_eval(cfg)
+        elif part == "FAILURES":
+            ev.run_failure_cases(cfg)
 
 
 def cmd_bench(cfg, rest):
