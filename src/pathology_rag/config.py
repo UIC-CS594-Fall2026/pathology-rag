@@ -9,9 +9,11 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-# torch and faiss both ship OpenMP on macOS, and loading both can abort the process
+# torch and faiss-cpu each ship their own libomp on macOS. With both loaded and more than
+# one OpenMP thread, whichever runs second segfaults. One thread avoids it; PLIP runs on
+# MPS and our FAISS searches are single threaded anyway.
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
-# faiss has to be loaded before torch on macOS, otherwise HNSW search segfaults
+os.environ["OMP_NUM_THREADS"] = "1"
 import faiss  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parents[2]

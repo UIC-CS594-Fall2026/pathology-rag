@@ -76,5 +76,72 @@ def cmd_index(cfg, rest):
               f"{store.index_bytes() / 1e6:.1f} MB")
 
 
+def pipeline_args(rest, extra=()):
+    p = argparse.ArgumentParser()
+    p.add_argument("--image", help="path to an image, or the id of a dataset image")
+    p.add_argument("--k", type=int, default=None)
+    p.add_argument("--organ", default=None)
+    p.add_argument("--backend", default=None, help="ollama, openai or extractive")
+    p.add_argument("--model", default=None)
+    p.add_argument("--fake", action="store_true", help="fake embedder, for testing without PLIP")
+    for name, kw in extra:
+        p.add_argument(name, **kw)
+    return p.parse_args(rest)
+
+
+def resolve_image(pipe, image):
+    if Path(image).exists():
+        return image
+    for (split, iid), r in pipe.by_key.items():
+        if iid.startswith(image):
+            return r["path"]
+    raise SystemExit(f"no image file or dataset id matching {image}")
+
+
+def print_neighbors(neighbors):
+    for i, nb in enumerate(neighbors, 1):
+        first = next((q for q in nb["qa"] if q["type"] == "open"), nb["qa"][0] if nb["qa"] else None)
+        desc = f"{first['q']} -> {first['a']}" if first else ""
+        print(f"  [{i}] {nb['id']}  sim {nb['score']:.3f}  {','.join(nb['organs']) or '-'}  {desc[:80]}")
+
+
+def cmd_describe(cfg, rest):
+    from pathology_rag.rag import DISCLAIMER, Pipeline
+    a = pipeline_args(rest)
+    pipe = Pipeline(cfg, a.fake, a.backend, a.model)
+    res = pipe.describe(resolve_image(pipe, a.image), a.k, {"organ": a.organ} if a.organ else None)
+    print("Neighbors:")
+    print_neighbors(res["neighbors"])
+    print("Confidence signals:", {k: round(v, 3) for k, v in res["confidence"].items()})
+    if res["abstain"]:
+        print("\nNot enough similar described images to describe this one.")
+    else:
+        print("\n" + res["text"])
+    print("\nTimings (s):", {k: round(v, 3) for k, v in res["timings"].items()})
+    print(DISCLAIMER)
+
+
+def cmd_ask(cfg, rest):
+    from pathology_rag.rag import DISCLAIMER, Pipeline
+    a = pipeline_args(rest, [("--question", {"required": True})])
+    pipe = Pipeline(cfg, a.fake, a.backend, a.model)
+    res = pipe.ask(resolve_image(pipe, a.image), a.question, a.k, {"organ": a.organ} if a.organ else None)
+    print("Evidence:")
+    for e in res["evidence"]:
+        print(f"  [{e['ref']}] {e['score']:.3f}  {e['q']} -> {e['a']}")
+    print(f"\nAnswer: {res['answer']}")
+    print("Timings (s):", {k: round(v, 3) for k, v in res["timings"].items()})
+    print(DISCLAIMER)
+
+
+def cmd_search(cfg, rest):
+    from pathology_rag.rag import Pipeline
+    a = pipeline_args(rest, [("--text", {"required": True})])
+    pipe = Pipeline(cfg, a.fake, "extractive")
+    hits, secs = pipe.search_text(a.text, a.k or 10, {"organ": a.organ} if a.organ else None)
+    print_neighbors(hits)
+    print(f"{secs:.3f}s")
+
+
 if __name__ == "__main__":
     main()
