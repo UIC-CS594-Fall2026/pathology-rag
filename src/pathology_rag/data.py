@@ -132,6 +132,7 @@ def dataset_stats(records, split_ids, thumbs):
         stats["splits"][split] = {
             "images": len(recs),
             "qa_pairs": len(qas),
+            "distinct_qa_pairs": len({(q["q"].lower(), q["a"].lower()) for q in qas}),
             "qa_per_image_mean": round(len(qas) / max(len(recs), 1), 2),
             "qa_per_image_max": max((len(r["qa"]) for r in recs), default=0),
             "yesno_share": round(sum(q["type"] == "yesno" for q in qas) / max(len(qas), 1), 3),

@@ -3,6 +3,7 @@
     "train": {
       "images": 2599,
       "qa_pairs": 19654,
+      "distinct_qa_pairs": 9142,
       "qa_per_image_mean": 7.56,
       "qa_per_image_max": 32,
       "yesno_share": 0.496,
@@ -139,6 +140,7 @@
     "validation": {
       "images": 832,
       "qa_pairs": 6259,
+      "distinct_qa_pairs": 3409,
       "qa_per_image_mean": 7.52,
       "qa_per_image_max": 32,
       "yesno_share": 0.499,
@@ -275,6 +277,7 @@
     "test": {
       "images": 858,
       "qa_pairs": 6719,
+      "distinct_qa_pairs": 3660,
       "qa_per_image_mean": 7.83,
       "qa_per_image_max": 28,
       "yesno_share": 0.5,
@@ -420,7 +423,7 @@
     "validation-test": 2
   },
   "run": {
-    "timestamp": "2026-12-05 00:38:37",
+    "timestamp": "2026-12-05 01:52:43",
     "seed": 42,
     "python": "3.11.15",
     "platform": "macOS-27.2.1-arm64-arm-64bit",
@@ -469,7 +472,7 @@
         "prefilter_max_rows": 2000
       },
       "retrieval": {
-        "k_images": 5,
+        "k_images": 10,
         "n_qa": 12,
         "question_weight": 0.5
       },
