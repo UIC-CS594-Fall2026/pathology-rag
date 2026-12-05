@@ -108,7 +108,7 @@ What did not work: llama3.2 paraphrases instead of copying the reference wording
 
 ## Known limitations
 
-PathVQA images are textbook figures, not whole slide images, and QA pairs only approximate descriptions. Fact recall counts exact phrases, so paraphrases score zero. Organ tags are heuristic. The LLM never sees the image, so it repeats the neighbors' mistakes. I ran a 3B model on one laptop, and the 20 description manual review (`results/manual_review.csv`) is not done yet. PLIP's terms rule out clinical use.
+PathVQA images are textbook figures, not whole slide images, and QA pairs only approximate descriptions. Fact recall counts exact phrases, so paraphrases score zero. Organ tags are heuristic. The LLM never sees the image, so it repeats the neighbors' mistakes. I ran a 3B model on one laptop. In a manual review of 20 descriptions, only 1 was fully correct, 9 partly correct and 10 wrong, and all 20 contained an unsupported claim such as a guessed stain (`results/manual_review.csv`). PLIP's terms rule out clinical use.
 
 ## AI usage
 

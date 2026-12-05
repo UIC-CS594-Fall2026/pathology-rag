@@ -1,0 +1,8 @@
+{
+  "n": 20,
+  "correct": 1,
+  "partly_correct": 9,
+  "wrong": 10,
+  "unsupported_claim_yes": 20,
+  "source": "results/manual_review.csv"
+}

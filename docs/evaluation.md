@@ -70,7 +70,7 @@ Retrieval helps. RAG with random references is no better than closed book, so th
 | closed_book | 0.015 [0.0, 0.035] | 0.126 [0.0575, 0.1954] |
 | extractive | 0.348 [0.2774, 0.4146] | 0.678 [0.5747, 0.7701] |
 
-Manual review: 20 RAG descriptions are in `results/manual_review.csv` with columns for my rating. I have not filled it in yet, so there are no manual numbers here.
+Manual review. 20 RAG descriptions were rated against the image and its real QA pairs (`results/manual_review.csv`): 1 correct, 9 partly correct and 10 wrong, and 20 of 20 contain at least one claim the references do not support. The partly correct ones usually get the organ or site right and miss the specific finding. The wrong ones usually copy a finding from one unrelated reference (a kidney image described as thyroid, small intestine tuberculosis described as liver). The most common unsupported claims are a guessed H&E stain and calling a gross photo, radiograph or schematic a "histological section", which the model cannot know because it never sees the image. Some descriptions also call a match "strong" while giving low confidence, or say outright that the model cannot see the image. This is harsher than the automatic fact recall above, which gives credit for any matching phrase.
 
 ## D. Vector index benchmark
 
