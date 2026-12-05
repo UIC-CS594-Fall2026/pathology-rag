@@ -229,7 +229,3 @@ logs/
 *.bin
 .DS_Store
 
-# local only
-CLAUDE.md
-prompts/
-notes/
