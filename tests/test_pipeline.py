@@ -86,3 +86,5 @@ def test_answer_helpers(tmp_path):
     nbs = [{"score": 0.9}, {"score": 0.8}]
     s = split_citations("The tissue is lung [1]. Findings include fibrosis [1][2].\nEvidence: [1][2]", nbs)
     assert [x["refs"] for x in s] == [[1], [1, 2]]
+    s = split_citations("Duct loss is seen [2, 1]. Also fibrosis [9].", nbs)
+    assert [x["refs"] for x in s] == [[1, 2], []]

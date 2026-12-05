@@ -101,7 +101,9 @@ def split_citations(text, neighbors):
     for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])|(?<=\])\s+(?=[A-Z])", body.strip()):
         if not s.strip():
             continue
-        refs = sorted({int(n) for n in re.findall(r"\[(\d+)\]", s) if 1 <= int(n) <= len(neighbors)})
+        # models write [1], [1][2] or [2, 5]
+        nums = [n for group in re.findall(r"\[([\d,\s]+)\]", s) for n in re.findall(r"\d+", group)]
+        refs = sorted({int(n) for n in nums if 1 <= int(n) <= len(neighbors)})
         out.append({"text": s.strip(), "refs": refs})
     return out
 
